@@ -913,7 +913,8 @@ VS
         <div class="totw-row">
             <div class="totw-slot" data-slot="att">
                 <div class="totw-position">ATT</div>
-                <div class="totw-player">Empty</div>
+                <img class="totw-image" src="" alt="" hidden>
+<div class="totw-player">Empty</div>
             </div>
         </div>
 
@@ -921,12 +922,14 @@ VS
 
             <div class="totw-slot" data-slot="cm1">
                 <div class="totw-position">CM</div>
-                <div class="totw-player">Empty</div>
+                <img class="totw-image" src="" alt="" hidden>
+<div class="totw-player">Empty</div>
             </div>
 
             <div class="totw-slot" data-slot="cm2">
                 <div class="totw-position">CM</div>
-                <div class="totw-player">Empty</div>
+                <img class="totw-image" src="" alt="" hidden>
+<div class="totw-player">Empty</div>
             </div>
 
         </div>
@@ -934,14 +937,16 @@ VS
         <div class="totw-row">
             <div class="totw-slot" data-slot="cb">
                 <div class="totw-position">CB</div>
-                <div class="totw-player">Empty</div>
+                <img class="totw-image" src="" alt="" hidden>
+<div class="totw-player">Empty</div>
             </div>
         </div>
 
         <div class="totw-row">
             <div class="totw-slot" data-slot="gk">
                 <div class="totw-position">GK</div>
-                <div class="totw-player">Empty</div>
+                <img class="totw-image" src="" alt="" hidden>
+<div class="totw-player">Empty</div>
             </div>
         </div>
 
@@ -1685,7 +1690,33 @@ document.getElementById("year").textContent =
     font-size: 18px;
     font-weight: bold;
 }
+/* TEAM OF THE WEEK PLAYER IMAGES */
 
+.totw-image {
+    width: 110px;
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.totw-image[hidden] {
+    display: none;
+}
+
+.totw-slot:hover .totw-image {
+    transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+
+    .totw-image {
+        width: 85px;
+        height: 100px;
+    }
+
+}
 #totwAdmin {
     max-width: 800px;
     margin: 30px auto;
@@ -2030,7 +2061,7 @@ function buildTOTWEditor() {
 }
 
 
-/* DISPLAY TEAM OF THE WEEK */
+/* DISPLAY TEAM OF THE WEEK WITH IMAGES */
 
 function renderTOTW() {
 
@@ -2038,22 +2069,65 @@ function renderTOTW() {
 
     totwPositions.forEach(([slot]) => {
 
-        const element = document.querySelector(
-            `.totw-slot[data-slot="${slot}"] .totw-player`
+        const slotElement = document.querySelector(
+            `.totw-slot[data-slot="${slot}"]`
         );
 
-        if (!element) return;
+        if (!slotElement) return;
+
+        const nameElement = slotElement.querySelector(
+            ".totw-player"
+        );
+
+        const imageElement = slotElement.querySelector(
+            ".totw-image"
+        );
 
         const playerName = totwData[slot];
 
-        const player = players.find(p => p.name === playerName);
+        const player = players.find(
+            p => p.name === playerName
+        );
 
-        element.textContent = player
-            ? `${player.name} ${player.number || ""}`
-            : "Empty";
+        if (player) {
+
+            // Display player name and jersey number
+            nameElement.textContent =
+                `${player.name} ${player.number || ""}`;
+
+            // Display player image
+            if (player.image) {
+
+                imageElement.src = player.image;
+
+                imageElement.alt = player.name;
+
+                imageElement.hidden = false;
+
+            } else {
+
+                imageElement.hidden = true;
+
+                imageElement.removeAttribute("src");
+
+            }
+
+        } else {
+
+            // Empty lineup slot
+            nameElement.textContent = "Empty";
+
+            imageElement.hidden = true;
+
+            imageElement.removeAttribute("src");
+
+            imageElement.alt = "";
+
+        }
 
     });
 
+    // Keep admin dropdowns updated
     buildTOTWEditor();
 
 }
