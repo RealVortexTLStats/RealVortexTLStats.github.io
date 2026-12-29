@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Real Vortex | Official Website</title>
+<link rel="icon" type="image/webp" href="RealVortexLogo.webp">
+<style>
+/* PLAYER STATS TABLE */
+
+.stats-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 30px;
+    border-radius: 14px;
+    border: 1px solid #493077;
+}
+
+.player-stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    background: #17112e;
+}
+
+.player-stats-table thead {
+    background: #32165c;
+}
+
+.player-stats-table th {
+    padding: 20px;
+    text-align: left;
+    color: #d8b4fe;
+    font-size: 14px;
+}
+
+.player-stats-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #382653;
+    color: #e5d9ff;
+}
+
+.player-stats-table tbody tr:hover {
+    background: #251943;
+}
+
+/* PLAYER NAME AND IMAGE */
+
+.stats-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.stats-player img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #211538;
+}
+
+/* MOBILE SUPPORT */
+
+@media (max-width: 768px) {
+
+    .stats-table-container {
+        overflow-x: auto;
+    }
+
+    .player-stats-table th,
+    .player-stats-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+}
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080612;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+
+header {
+    background: #100b24;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #8b3dff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    width: 60px;
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #5722a0;
+}
+
+nav button.active {
+    background: #8b3dff;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+    min-height: 75vh;
+    padding: 60px 8%;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME */
+
+#home {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 4, 30, 0.95),
+            rgba(15, 5, 45, 0.55)
+        ),
+        url("Touchline background.webp");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.home-content {
+    max-width: 700px;
+    padding-top: 70px;
+}
+
+.home-content h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    margin: 0;
+}
+
+.home-content h1 span {
+    color: #a855f7;
+    display: block;
+}
+
+.home-content p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #e5d9ff;
+}
+
+.home-button {
+    background: #8b3dff;
+    border: none;
+    color: white;
+    padding: 16px 30px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SECTION TITLES */
+
+.section-title {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #bdb4d5;
+    margin-bottom: 35px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #17112e;
+    border: 1px solid #493077;
+    border-radius: 14px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+.card h3 {
+    color: #c084fc;
+}
+
+.card p {
+    color: #c9c1da;
+    line-height: 1.6;
+}
+
+/* NEWS */
+
+.news-date {
+    color: #9f8fbe;
+    font-size: 13px;
+}
+
+/* MATCHES */
+
+.match-card {
+    text-align: center;
+}
+
+.match-teams {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.match-score {
+    font-size: 38px;
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.match-status {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #432078;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* PLAYERS */
+
+.player-card {
+    text-align: center;
+}
+
+.player-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #32165c;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.player-number {
+    font-size: 30px;
+    color: #a855f7;
+    font-weight: bold;
+}
+
+/* STATS */
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+.stat-label {
+    color: #c9c1da;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #100b24;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #493077;
+    color: #a99cc3;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .page {
+        padding: 40px 5%;
+    }
+
+    .home-content {
+        padding-top: 40px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+}
+/* PLAYER IMAGES */
+
+.player-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.player-card {
+    text-align: center;
+    overflow: hidden;
+}
+
+.player-card:hover .player-image {
+    transform: scale(1.08);
+}
+
+.player-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+.player-card h3 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.player-card p {
+    color: #c9c1da;
+    font-size: 17px;
+}
+</style>
+
+</head>
+
+<body>
+<!-- MOBILE ADMIN BUTTON -->
+
+<button
+    id="mobileAdminButton"
+    onclick="openLogin()"
+    title="Admin Login"
+    aria-label="Open Admin Login"
+>
+    ⚙️
+</button>
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<img src="RealVortexLogo.webp" alt="Real Vortex Logo">
+
+<h2>REAL <span>VORTEX</span></h2>
+
+</div>
+
+<nav>
+
+<button class="active" onclick="showPage('home', this)">
+Home
+</button>
+
+<button onclick="showPage('news', this)">
+News
+</button>
+
+<button onclick="showPage('matches', this)">
+Matches
+</button>
+<button onclick="showPage('matches', this)">
+Matches
+</button>
+
+<button onclick="showPage('replays', this)">
+Match Replays
+</button>
+
+<button onclick="showPage('players', this)">
+Players
+</button>
+
+<button onclick="showPage('stats', this)">
+Stats
+</button>
+
+<button onclick="showPage('playerstats', this)">
+Player Stats
+</button>
+
+</nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+<div class="home-content">
+
+<h1>
+REAL
+<span>VORTEX</span>
+</h1>
+
+<p>
+Welcome to the official Real Vortex website.
+
+One club. One identity. Endless ambition.
+
+Explore our latest news, matches, players,
+and club statistics.
+</p>
+
+<button class="home-button"
+onclick="showPage('matches')">
+
+View Matches →
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- NEWS PAGE -->
+
+<section id="news" class="page">
+
+<h1 class="section-title">📰 Club News</h1>
+
+<p class="section-description">
+Latest announcements and updates from Real Vortex.
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<span class="news-date">Club Announcement</span>
+
+<h3>Welcome to Real Vortex!</h3>
+
+<p>
+Welcome to the official website of Real Vortex.
+Follow our journey throughout the season.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="news-date">Team Updates</span>
+
+<h3>Squad Announcements</h3>
+
+<p>
+Our official squad information will be
+announced here.
+</p>
+
+</div>
+
+<div class="card">
+
+<span class="news-date">Match Updates</span>
+
+<h3>Upcoming Fixtures</h3>
+
+<p>
+Stay tuned for upcoming matches,
+results, and important fixtures.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MATCHES PAGE -->
+
+<section id="matches" class="page">
+
+<h1 class="section-title">⚽ Matches</h1>
+
+<p class="section-description">
+Upcoming fixtures and previous match results.
+</p>
+
+<div class="grid">
+
+<div class="card match-card">
+
+<span class="match-status">Upcoming</span>
+
+<div class="match-teams">
+Real Vortex vs TBA
+</div>
+
+<div class="match-score">
+VS
+</div>
+
+<p>Date: To Be Announced</p>
+
+</div>
+
+<div class="card match-card">
+
+<span class="match-status">Upcoming</span>
+
+<div class="match-teams">
+TBA vs Real Vortex
+</div>
+
+<div class="match-score">
+VS
+</div>
+
+<p>Date: To Be Announced</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PLAYERS PAGE -->
+
+<section id="players" class="page">
+
+    <h1 class="section-title">👥 Real Vortex Squad</h1>
+
+    <p class="section-description">
+        Meet the official Real Vortex players.
+    </p>
+
+    <div class="grid">
+
+        <!-- NATLIA -->
+
+        <div class="card player-card">
+
+            <img
+                src="Natlia.webp"
+                alt="Natlia"
+                class="player-image"
+            >
+
+            <div class="player-number">#11</div>
+
+            <h3>Natlia</h3>
+
+            <p>Attacker</p>
+
+        </div>
+
+
+        <!-- SPIXER -->
+
+        <div class="card player-card">
+
+            <img
+                src="Spixer.webp"
+                alt="Spixer"
+                class="player-image"
+            >
+
+            <div class="player-number">#4</div>
+
+            <h3>Spixer</h3>
+
+            <p>Defender</p>
+
+        </div>
+
+
+        <!-- TRAIN -->
+
+        <div class="card player-card">
+
+            <img
+                src="Train.webp"
+                alt="Train"
+                class="player-image"
+            >
+
+            <div class="player-number">#5</div>
+
+            <h3>Train</h3>
+
+            <p>Midfielder</p>
+
+        </div>
+        
+
+        <!-- zeR -->
+
+        <div class="card player-card">
+
+            <img
+                src="zeR.webp"
+                alt="zeR"
+                class="player-image"
+            >
+
+            <div class="player-number">#44</div>
+
+            <h3>zeR</h3>
+
+            <p>Defender</p>
+
+        </div>
+
+
+        <!-- Galactus -->
+
+        <div class="card player-card">
+
+            <img
+                src="Galactus.webp"
+                alt="Galactus"
+                class="player-image"
+            >
+
+            <div class="player-number">#99</div>
+
+            <h3>Galactus</h3>
+
+            <p>Goalkeeper</p>
+
+        </div>
+
+
+
+
+        <!-- NEYMAR -->
+
+        <div class="card player-card">
+
+            <img
+                src="neymar.webp"
+                alt="Neymar"
+                class="player-image"
+            >
+
+            <div class="player-number">#10</div>
+
+            <h3>Neymar</h3>
+
+            <p>Attacker</p>
+
+        </div>
+
+
+
+
+        <!-- Lxn -->
+
+        <div class="card player-card">
+
+            <img
+                src="Lxn.webp"
+                alt="Lxn"
+                class="player-image"
+            >
+
+            <div class="player-number">#6</div>
+
+            <h3>Lxn</h3>
+
+            <p>Defender</p>
+
+    </div>
+
+
+
+        <!-- Rev -->
+
+        <div class="card player-card">
+
+            <img
+                src="Rev.webp"
+                alt="Rev"
+                class="player-image"
+            >
+
+            <div class="player-number">#13</div>
+
+            <h3>Rev</h3>
+
+            <p>Goalkeeper</p>
+
+    </div>
+
+
+
+        <!-- Timer -->
+
+        <div class="card player-card">
+
+            <img
+                src="Timer.webp"
+                alt="Timer"
+                class="player-image"
+            >
+
+            <div class="player-number">#14</div>
+
+            <h3>Timer</h3>
+
+            <p>Defender</p>
+
+    </div>
+
+
+
+        <!-- Trollers -->
+
+        <div class="card player-card">
+
+            <img
+                src="Trollers.webp"
+                alt="Trollers"
+                class="player-image"
+            >
+
+            <div class="player-number">#8</div>
+
+            <h3>Trollers</h3>
+
+            <p>Midfielder</p>
+
+
+
+</section>
+
+
+<!-- STATS PAGE -->
+
+<section id="stats" class="page">
+
+<h1 class="section-title">📊 Club Statistics</h1>
+
+<p class="section-description">
+Real Vortex season statistics.
+</p>
+
+<div class="grid">
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Matches Played
+</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Wins
+</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Draws
+</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Losses
+</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Goals Scored
+</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-number">0</div>
+
+<div class="stat-label">
+Goals Conceded
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PLAYER STATS PAGE -->
+
+<section id="playerstats" class="page">
+
+    <h1 class="section-title">📊 Player Statistics</h1>
+
+    <p class="section-description">
+        Real Vortex player performances and season statistics.
+    </p>
+
+    <div class="stats-table-container">
+
+        <table class="player-stats-table">
+
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Position</th>
+                    <th>Matches</th>
+                    <th>Goals</th>
+                    <th>Assists</th>
+                    <th>Saves</th>
+                    <th>G/A</th>
+                </tr>
+            </thead>
+<!-- PLAYER 5 -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="player5.webp" alt="Player 5">
+            <span>Player 5 #0</span>
+        </div>
+    </td>
+
+    <td>Position</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- PLAYER 6 -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="player6.webp" alt="Player 6">
+            <span>Player 6 #0</span>
+        </div>
+    </td>
+
+    <td>Position</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- PLAYER 7 -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="player7.webp" alt="Player 7">
+            <span>Player 7 #0</span>
+        </div>
+    </td>
+
+    <td>Position</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- Trollers -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Trollers.webp" alt="Trollers">
+            <span>Trollers #8</span>
+        </div>
+    </td>
+
+    <td>Midfielder</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- Lxn -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Lxn.webp" alt="Lxn">
+            <span>Lxn #6</span>
+        </div>
+    </td>
+
+    <td>Defender</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+
+<!-- PLAYER 11 -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Galactus.webp" alt="Galactus">
+            <span>Galactus #99</span>
+        </div>
+    </td>
+
+    <td>Goalkeeper</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- zeR -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="zeR.webp" alt="zeR">
+            <span>zeR #44</span>
+        </div>
+    </td>
+
+    <td>Defender</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- Timer -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Timer.webp" alt="Timer">
+            <span>Timer #14</span>
+        </div>
+    </td>
+
+    <td>Defender</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- Rev -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Rev.webp" alt="Rev">
+            <span>Rev #13</span>
+        </div>
+    </td>
+
+    <td>Goalkeeper</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+            <tbody>
+
+                <!-- NATLIA -->
+
+                <tr>
+                    <td>
+                        <div class="stats-player">
+                            <img src="Natlia.webp" alt="Natlia">
+                            <span>Natlia #11</span>
+                        </div>
+                    </td>
+
+                    <td>Attacker</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- SPIXER -->
+
+                <tr>
+                    <td>
+                        <div class="stats-player">
+                            <img src="Spixer.webp" alt="Spixer">
+                            <span>Spixer #4</span>
+                        </div>
+                    </td>
+
+                    <td>Defender</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- TRAIN -->
+
+                <tr>
+                    <td>
+                        <div class="stats-player">
+                            <img src="Train.webp" alt="Train">
+                            <span>Train #5</span>
+                        </div>
+                    </td>
+
+                    <td>Midfielder</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- NEYMAR -->
+
+                <tr>
+                    <td>
+                        <div class="stats-player">
+                            <img src="neymar.webp" alt="Neymar">
+                            <span>Neymar #10</span>
+                        </div>
+                    </td>
+
+                    <td>Attacker</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+<!-- MATCH REPLAYS PAGE -->
+
+<section id="replays" class="page">
+
+    <h1 class="section-title">🎥 Match Replays</h1>
+
+    <p class="section-description">
+        Watch Real Vortex Latest Match Below!!!,
+        highlights, and football videos!
+    </p>
+
+    <div class="replay-container">
+
+        <div class="replay-card">
+
+            <div class="youtube-icon">
+    <img src="thebois.jpg" alt="Real Vortex">
+</div>
+
+            <h2>Real Vortex Match Replays</h2>
+
+            <p>
+                Watch our latest matches,
+                highlights, and memorable moments
+                on our official YouTube channel!
+            </p>
+
+            <a
+                href="https://www.youtube.com/@FootballIsMyThing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="youtube-button"
+            >
+                ▶ Watch on YouTube
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© <span id="year"></span> Real Vortex.
+All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageId, clickedButton = null) {
+
+    // Hide all pages
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    // Show selected page
+    const selectedPage = document.getElementById(pageId);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
+
+    // Update navigation
+    const buttons = document.querySelectorAll("nav button");
+
+    buttons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (clickedButton) {
+        clickedButton.classList.add("active");
+    } else {
+
+        const pageIndex = [
+    "home",
+    "news",
+    "matches",
+    "replays",
+    "players",
+    "stats",
+    "playerstats",
+    "Match Replays"
+    
+].indexOf(pageId);
+
+        if (pageIndex !== -1) {
+            buttons[pageIndex].classList.add("active");
+        }
+
+    }
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+
+}
+
+// Automatically update copyright year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+<!-- REAL VORTEX ADMIN SYSTEM -->
+
+<style>
+    /* MOBILE ADMIN BUTTON */
+
+#mobileAdminButton {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+
+    width: 38px;
+    height: 38px;
+
+    background: #17112e;
+    color: #c084fc;
+
+    border: 1px solid #8b3dff;
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9997;
+
+    box-shadow: 0 0 12px rgba(139, 61, 255, 0.4);
+
+    transition: 0.3s;
+}
+
+#mobileAdminButton:hover {
+    background: #8b3dff;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+
+    #mobileAdminButton {
+        top: 8px;
+        right: 8px;
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 16px;
+    }
+
+}
+/* MATCH REPLAYS */
+
+.replay-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.replay-card {
+    background: linear-gradient(
+        145deg,
+        #1a1239,
+        #100d26
+    );
+
+    border: 2px solid #8b3dff;
+    border-radius: 20px;
+
+    padding: 45px;
+    max-width: 650px;
+    width: 100%;
+
+    text-align: center;
+
+    box-shadow: 0 0 30px rgba(139, 61, 255, 0.2);
+}
+
+.youtube-icon img {
+    width: 200px;
+    height: auto;
+    border-radius: 15px;
+    object-fit: contain;
+}
+
+.replay-card h2 {
+    color: #c084fc;
+    font-size: 30px;
+}
+
+.replay-card p {
+    color: #c9c1da;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.youtube-button {
+    display: inline-block;
+
+    background: #ff0033;
+    color: white;
+
+    padding: 16px 30px;
+    margin-top: 25px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.youtube-button:hover {
+    background: #cc0029;
+    transform: translateY(-4px);
+}
+/* ADMIN LOGIN */
+
+#adminLogin {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-box {
+    background: #17112e;
+    padding: 35px;
+    border-radius: 15px;
+    border: 2px solid #a855f7;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+.admin-box h2 {
+    color: #a855f7;
+}
+
+.admin-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #a855f7;
+    background: #080612;
+    color: white;
+    margin: 15px 0;
+}
+
+.admin-btn {
+    background: #8b3dff;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.admin-btn:hover {
+    background: #a855f7;
+}
+
+/* ADMIN TOOLBAR */
+
+#adminToolbar {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #17112e;
+    border: 2px solid #a855f7;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 9998;
+    box-shadow: 0 0 25px #8b3dff55;
+}
+
+#adminToolbar h3 {
+    color: #a855f7;
+    margin-top: 0;
+}
+
+/* EDITABLE CONTENT */
+
+.admin-editable {
+    outline: 2px dashed #a855f7;
+    background: rgba(168, 85, 247, 0.15);
+    cursor: text;
+}
+
+.admin-editable:focus {
+    outline: 2px solid #67e8f9;
+}
+
+</style>
+
+
+<!-- PASSWORD WINDOW -->
+
+<div id="adminLogin">
+
+    <div class="admin-box">
+
+        <h2>🔐 Real Vortex Admin</h2>
+
+        <p>Enter the administrator password.</p>
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter Password"
+        >
+
+        <br>
+
+        <button class="admin-btn" onclick="checkPassword()">
+            Login
+        </button>
+
+        <button class="admin-btn" onclick="closeLogin()">
+            Cancel
+        </button>
+
+        <p id="loginMessage" style="color: #ff5555;"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN TOOLBAR -->
+
+<div id="adminToolbar">
+
+    <h3>⚙️ Admin Mode</h3>
+
+    <button class="admin-btn" onclick="saveChanges()">
+        💾 Save Changes
+    </button>
+
+    <button class="admin-btn" onclick="logoutAdmin()">
+        🔒 Exit Admin
+    </button>
+
+</div>
+
+
+<script>
+
+/* ADMIN SETTINGS */
+
+const ADMIN_PASSWORDS = [
+    "train67",
+    "natlia67"
+];
+
+let adminEnabled = false;
+let keyCount = 0;
+let lastKeyTime = 0;
+
+/* PRESS 1 FIVE TIMES */
+
+document.addEventListener("keydown", function(event) {
+
+    // Ignore typing inside inputs and editable elements
+    if (
+        event.target.matches("input, textarea") ||
+        event.target.isContentEditable
+    ) {
+        return;
+    }
+
+    if (event.key === "1" && !event.repeat) {
+
+        const currentTime = Date.now();
+
+        // Reset sequence after 3 seconds
+        if (currentTime - lastKeyTime > 3000) {
+            keyCount = 0;
+        }
+
+        keyCount++;
+        lastKeyTime = currentTime;
+
+        if (keyCount >= 5) {
+
+            keyCount = 0;
+
+            if (!adminEnabled) {
+                openLogin();
+            }
+
+        }
+
+    } else {
+        keyCount = 0;
+    }
+
+});
+
+
+/* OPEN LOGIN */
+
+function openLogin() {
+
+    document.getElementById("adminLogin").style.display = "flex";
+
+    document.getElementById("adminPassword").value = "";
+
+    document.getElementById("loginMessage").textContent = "";
+
+    document.getElementById("adminPassword").focus();
+
+}
+
+
+/* CLOSE LOGIN */
+
+function closeLogin() {
+
+    document.getElementById("adminLogin").style.display = "none";
+
+}
+
+
+/* CHECK PASSWORD */
+
+function checkPassword() {
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+   if (ADMIN_PASSWORDS.includes(password)) {
+
+        closeLogin();
+
+        enableAdmin();
+
+    } else {
+
+        document.getElementById("loginMessage").textContent =
+            "Incorrect password!";
+
+    }
+
+}
+
+
+/* ENABLE ADMIN */
+
+function enableAdmin() {
+
+    adminEnabled = true;
+
+    document.getElementById("adminToolbar").style.display = "block";
+
+    const editableElements = document.querySelectorAll(
+
+        "#matches .match-teams, " +
+        "#matches .match-score, " +
+        "#matches .match-card p, " +
+        "#matches .match-status, " +
+        "#playerstats tbody td:nth-child(n+2):not(:last-child), " +
+        "#stats .stat-number"
+
+    );
+
+    editableElements.forEach(element => {
+
+        element.contentEditable = "true";
+
+        element.classList.add("admin-editable");
+
+    });
+
+    alert("Real Vortex Admin Mode Enabled!");
+
+}
+
+
+/* SAVE CHANGES */
+
+function saveChanges() {
+
+    const editableElements = document.querySelectorAll(
+
+        "#matches .match-teams, " +
+        "#matches .match-score, " +
+        "#matches .match-card p, " +
+        "#matches .match-status, " +
+        "#playerstats tbody td:not(:first-child), " +
+        "#stats .stat-number"
+
+    );
+
+    const savedData = [];
+
+    editableElements.forEach(element => {
+
+        savedData.push(element.textContent);
+
+    });
+
+    localStorage.setItem(
+        "realVortexAdminData",
+        JSON.stringify(savedData)
+    );
+
+    alert("✅ Changes saved successfully!");
+
+}
+
+
+/* LOAD SAVED CHANGES */
+
+function loadChanges() {
+
+    const savedData = JSON.parse(
+        localStorage.getItem("realVortexAdminData") || "null"
+    );
+
+    if (!savedData) return;
+
+    const editableElements = document.querySelectorAll(
+
+        "#matches .match-teams, " +
+        "#matches .match-score, " +
+        "#matches .match-card p, " +
+        "#matches .match-status, " +
+        "#playerstats tbody td:not(:first-child), " +
+        "#stats .stat-number"
+
+    );
+
+    editableElements.forEach((element, index) => {
+
+        if (savedData[index] !== undefined) {
+
+            element.textContent = savedData[index];
+
+        }
+
+    });
+
+}
+
+
+/* EXIT ADMIN */
+
+function logoutAdmin() {
+
+    adminEnabled = false;
+
+    document.getElementById("adminToolbar").style.display = "none";
+
+    const editableElements =
+        document.querySelectorAll(".admin-editable");
+
+    editableElements.forEach(element => {
+
+        element.contentEditable = "false";
+
+        element.classList.remove("admin-editable");
+
+    });
+
+    alert("Admin Mode Disabled");
+
+}
+
+
+/* LOAD DATA WHEN WEBSITE OPENS */
+
+loadChanges();
+
+</script>
+<script>
+
+function updateGoalContributions() {
+
+    const rows = document.querySelectorAll(
+        "#playerstats tbody tr"
+    );
+
+    rows.forEach(row => {
+
+        const cells = row.querySelectorAll("td");
+
+        if (cells.length < 7) return;
+
+        // Goals = column 4
+        const goalsText = cells[3].textContent.trim();
+
+        // Assists = column 5
+        const assistsText = cells[4].textContent.trim();
+
+        // G/A = column 7
+        const gaCell = cells[6];
+
+        const goals = Number(goalsText);
+        const assists = Number(assistsText);
+
+        // Only calculate when both values are valid
+        if (
+            goalsText !== "-" &&
+            assistsText !== "-" &&
+            goalsText !== "" &&
+            assistsText !== "" &&
+            Number.isFinite(goals) &&
+            Number.isFinite(assists)
+        ) {
+
+            gaCell.textContent = goals + assists;
+
+        } else {
+
+            gaCell.textContent = "-";
+
+        }
+
+    });
+
+}
+
+// Update G/A whenever goals or assists change
+document.querySelectorAll("#playerstats tbody tr").forEach(row => {
+
+    const cells = row.querySelectorAll("td");
+
+    if (cells.length < 7) return;
+
+    [cells[3], cells[4]].forEach(cell => {
+
+        cell.addEventListener("input", updateGoalContributions);
+
+    });
+
+});
+
+// Calculate when the page loads
+updateGoalContributions();
+
+</script>
+</body>
+</html>
