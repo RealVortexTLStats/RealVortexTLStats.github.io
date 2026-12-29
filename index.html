@@ -1477,7 +1477,11 @@ document.getElementById("year").textContent =
         <h2>🔐 Real Vortex Admin</h2>
 
         <p>Enter the administrator password.</p>
-
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter Admin Email"
+>
         <input
             type="password"
             id="adminPassword"
@@ -1518,235 +1522,6 @@ document.getElementById("year").textContent =
 </div>
 
 
-<script>
-
-/* ADMIN SETTINGS */
-
-const ADMIN_PASSWORDS = [
-    "train67",
-    "natlia67"
-];
-
-let adminEnabled = false;
-let keyCount = 0;
-let lastKeyTime = 0;
-
-/* PRESS 1 FIVE TIMES */
-
-document.addEventListener("keydown", function(event) {
-
-    // Ignore typing inside inputs and editable elements
-    if (
-        event.target.matches("input, textarea") ||
-        event.target.isContentEditable
-    ) {
-        return;
-    }
-
-    if (event.key === "1" && !event.repeat) {
-
-        const currentTime = Date.now();
-
-        // Reset sequence after 3 seconds
-        if (currentTime - lastKeyTime > 3000) {
-            keyCount = 0;
-        }
-
-        keyCount++;
-        lastKeyTime = currentTime;
-
-        if (keyCount >= 5) {
-
-            keyCount = 0;
-
-            if (!adminEnabled) {
-                openLogin();
-            }
-
-        }
-
-    } else {
-        keyCount = 0;
-    }
-
-});
-
-
-/* OPEN LOGIN */
-
-function openLogin() {
-
-    document.getElementById("adminLogin").style.display = "flex";
-
-    document.getElementById("adminPassword").value = "";
-
-    document.getElementById("loginMessage").textContent = "";
-
-    document.getElementById("adminPassword").focus();
-
-}
-
-
-/* CLOSE LOGIN */
-
-function closeLogin() {
-
-    document.getElementById("adminLogin").style.display = "none";
-
-}
-
-
-/* CHECK PASSWORD */
-
-function checkPassword() {
-
-    const password =
-        document.getElementById("adminPassword").value;
-
-   if (ADMIN_PASSWORDS.includes(password)) {
-
-        closeLogin();
-
-        enableAdmin();
-
-    } else {
-
-        document.getElementById("loginMessage").textContent =
-            "Incorrect password!";
-
-    }
-
-}
-
-
-/* ENABLE ADMIN */
-
-function enableAdmin() {
-
-    adminEnabled = true;
-
-    document.getElementById("adminToolbar").style.display = "block";
-
-    const editableElements = document.querySelectorAll(
-
-        "#matches .match-teams, " +
-        "#matches .match-score, " +
-        "#matches .match-card p, " +
-        "#matches .match-status, " +
-        "#playerstats tbody td:nth-child(n+2):not(:last-child), " +
-        "#stats .stat-number"
-
-    );
-
-    editableElements.forEach(element => {
-
-        element.contentEditable = "true";
-
-        element.classList.add("admin-editable");
-
-    });
-
-    alert("Real Vortex Admin Mode Enabled!");
-
-}
-
-
-/* SAVE CHANGES */
-
-function saveChanges() {
-
-    const editableElements = document.querySelectorAll(
-
-        "#matches .match-teams, " +
-        "#matches .match-score, " +
-        "#matches .match-card p, " +
-        "#matches .match-status, " +
-        "#playerstats tbody td:not(:first-child), " +
-        "#stats .stat-number"
-
-    );
-
-    const savedData = [];
-
-    editableElements.forEach(element => {
-
-        savedData.push(element.textContent);
-
-    });
-
-    localStorage.setItem(
-        "realVortexAdminData",
-        JSON.stringify(savedData)
-    );
-
-    alert("✅ Changes saved successfully!");
-
-}
-
-
-/* LOAD SAVED CHANGES */
-
-function loadChanges() {
-
-    const savedData = JSON.parse(
-        localStorage.getItem("realVortexAdminData") || "null"
-    );
-
-    if (!savedData) return;
-
-    const editableElements = document.querySelectorAll(
-
-        "#matches .match-teams, " +
-        "#matches .match-score, " +
-        "#matches .match-card p, " +
-        "#matches .match-status, " +
-        "#playerstats tbody td:not(:first-child), " +
-        "#stats .stat-number"
-
-    );
-
-    editableElements.forEach((element, index) => {
-
-        if (savedData[index] !== undefined) {
-
-            element.textContent = savedData[index];
-
-        }
-
-    });
-
-}
-
-
-/* EXIT ADMIN */
-
-function logoutAdmin() {
-
-    adminEnabled = false;
-
-    document.getElementById("adminToolbar").style.display = "none";
-
-    const editableElements =
-        document.querySelectorAll(".admin-editable");
-
-    editableElements.forEach(element => {
-
-        element.contentEditable = "false";
-
-        element.classList.remove("admin-editable");
-
-    });
-
-    alert("Admin Mode Disabled");
-
-}
-
-
-/* LOAD DATA WHEN WEBSITE OPENS */
-
-loadChanges();
-
-</script>
 <script>
 
 function updateGoalContributions() {
@@ -1816,3 +1591,377 @@ updateGoalContributions();
 </script>
 </body>
 </html>
+<!-- FIREBASE ADMIN SYSTEM -->
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    onSnapshot
+} from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+/*
+Replace this object with the firebaseConfig
+from your Firebase console.
+*/
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAXPmGdjwQq6g_A2_yEkoFXvjWyqFTD7_0",
+  authDomain: "real-vortex-3b623.firebaseapp.com",
+  projectId: "real-vortex-3b623",
+  storageBucket: "real-vortex-3b623.firebasestorage.app",
+  messagingSenderId: "927761606979",
+  appId: "1:927761606979:web:8240b820f5c6b54ff5e7f6",
+  measurementId: "G-ZMTPC8N0JR"
+};
+
+
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+/* WEBSITE DATABASE */
+
+const websiteRef = doc(
+    db,
+    "website",
+    "realVortexData"
+);
+
+
+/* ADMIN SETTINGS */
+
+let adminEnabled = false;
+
+let keyCount = 0;
+let lastKeyTime = 0;
+
+
+/* ELEMENTS THAT ADMINS CAN EDIT */
+
+const editableSelector = [
+    "#matches .match-teams",
+    "#matches .match-score",
+    "#matches .match-card p",
+    "#matches .match-status",
+    "#playerstats tbody td:nth-child(n+2):not(:last-child)",
+    "#stats .stat-number"
+].join(", ");
+
+
+/* GET EDITABLE ELEMENTS */
+
+function getEditableElements() {
+
+    return Array.from(
+        document.querySelectorAll(editableSelector)
+    );
+
+}
+
+
+/* SECRET KEYBOARD SHORTCUT */
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.target.matches("input, textarea") ||
+        event.target.isContentEditable
+    ) {
+        return;
+    }
+
+    if (event.key === "1" && !event.repeat) {
+
+        const now = Date.now();
+
+        if (now - lastKeyTime > 3000) {
+            keyCount = 0;
+        }
+
+        keyCount++;
+        lastKeyTime = now;
+
+        if (keyCount >= 5) {
+
+            keyCount = 0;
+
+            if (!adminEnabled) {
+                window.openLogin();
+            }
+
+        }
+
+    } else {
+        keyCount = 0;
+    }
+
+});
+
+
+/* OPEN LOGIN */
+
+window.openLogin = function() {
+
+    document.getElementById("adminLogin").style.display =
+        "flex";
+
+    document.getElementById("loginMessage").textContent =
+        "";
+
+};
+
+
+/* CLOSE LOGIN */
+
+window.closeLogin = function() {
+
+    document.getElementById("adminLogin").style.display =
+        "none";
+
+};
+
+
+/* CHECK ADMIN LOGIN */
+
+window.checkPassword = async function() {
+
+    const email = document.getElementById(
+        "adminEmail"
+    ).value.trim();
+
+    const password = document.getElementById(
+        "adminPassword"
+    ).value;
+
+    const message = document.getElementById(
+        "loginMessage"
+    );
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        message.textContent = "";
+
+        document.getElementById("adminPassword").value = "";
+
+        window.closeLogin();
+
+    } catch (error) {
+
+        message.textContent =
+            "Login failed. Check your email and password.";
+
+        console.error(error);
+
+    }
+
+};
+
+
+/* ENABLE EDITING */
+
+function enableAdmin() {
+
+    adminEnabled = true;
+
+    document.getElementById("adminToolbar").style.display =
+        "block";
+
+    getEditableElements().forEach(element => {
+
+        element.contentEditable = "true";
+
+        element.classList.add("admin-editable");
+
+    });
+
+}
+
+
+/* DISABLE EDITING */
+
+function disableAdmin() {
+
+    adminEnabled = false;
+
+    document.getElementById("adminToolbar").style.display =
+        "none";
+
+    getEditableElements().forEach(element => {
+
+        element.contentEditable = "false";
+
+        element.classList.remove("admin-editable");
+
+    });
+
+}
+
+
+/* MONITOR LOGIN STATUS */
+
+onAuthStateChanged(auth, user => {
+
+    if (user) {
+
+        enableAdmin();
+
+    } else {
+
+        disableAdmin();
+
+    }
+
+});
+
+
+/* SAVE CHANGES TO FIREBASE */
+
+window.saveChanges = async function() {
+
+    if (!auth.currentUser) {
+
+        alert("Please log in first.");
+
+        return;
+
+    }
+
+    const elements = getEditableElements();
+
+    const savedData = elements.map(element => {
+
+        return element.textContent.trim();
+
+    });
+
+    try {
+
+        await setDoc(
+            websiteRef,
+            {
+                values: savedData,
+                updatedAt: new Date().toISOString()
+            }
+        );
+
+        alert("✅ Changes saved to Firebase!");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Could not save changes. Check your admin permissions."
+        );
+
+    }
+
+};
+
+
+/* LOAD WEBSITE DATA FOR EVERYONE */
+
+onSnapshot(
+
+    websiteRef,
+
+    snapshot => {
+
+        if (!snapshot.exists()) {
+            return;
+        }
+
+        const data = snapshot.data();
+
+        if (!Array.isArray(data.values)) {
+            return;
+        }
+
+        const elements = getEditableElements();
+
+        elements.forEach((element, index) => {
+
+            if (data.values[index] !== undefined) {
+
+                element.textContent = data.values[index];
+
+            }
+
+        });
+
+        // Recalculate G/A after loading statistics
+        if (
+            typeof updateGoalContributions === "function"
+        ) {
+
+            updateGoalContributions();
+
+        }
+
+    },
+
+    error => {
+
+        console.error(
+            "Firebase loading error:",
+            error
+        );
+
+    }
+
+);
+
+
+/* LOG OUT */
+
+window.logoutAdmin = async function() {
+
+    try {
+
+        await signOut(auth);
+
+        disableAdmin();
+
+        alert("Logged out successfully.");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Could not log out.");
+
+    }
+
+};
+
+</script>
