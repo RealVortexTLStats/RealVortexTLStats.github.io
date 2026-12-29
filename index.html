@@ -483,9 +483,9 @@ REAL
 </h1>
 
 <p>
-Welcome to the official Real Vortex website.
+Welcome to the official Real Vortex TL website.
 
-One club. One identity. Endless ambition.
+We are looking towards seeking greatness.
 
 Explore our latest news, matches, players,
 and club statistics.
@@ -834,21 +834,134 @@ VS
             <p>Attacker</p>
         </div>
 
+
+        <!-- Affliction -->
+
+        <div class="card player-card">
+
+            <img
+                src="Affliction.webp"
+                alt="Affliction"
+                class="player-image"
+            >
+
+            <div class="player-number">#9</div>
+
+            <h3>Affliction</h3>
+
+            <p>Attacker</p>
+
+        </div>
+        
+
+        <!-- Malz -->
+
+        <div class="card player-card">
+
+            <img
+                src="Malz.webp"
+                alt="Malz"
+                class="player-image"
+            >
+
+            <div class="player-number">#2</div>
+
+            <h3>Malz</h3>
+
+            <p>Goalkeeper</p>
+
+        </div>
+        
+
+        <!-- Cunha -->
+
+        <div class="card player-card">
+
+            <img
+                src="Cunha.webp"
+                alt="Cunha"
+                class="player-image"
+            >
+
+            <div class="player-number">#3</div>
+
+            <h3>Cunha</h3>
+
+            <p>Goalkeeper</p>
+
+        </div>
+        
+
+
+
         </div>
 
 </section>
 
-const pageIndex = [
-    "home",
-    "news",
-    "matches",
-    "replays",
-    "players",
-    "totw",
-    "stats",
-    "playerstats"
-].indexOf(pageId);
+<!-- TEAM OF THE WEEK -->
 
+<section id="totw" class="page">
+
+    <h1 class="section-title">🏆 Team of the Week</h1>
+
+    <p class="section-description">
+        The five standout Real Vortex players of the week!
+    </p>
+
+    <div class="totw-field">
+
+        <div class="totw-row">
+            <div class="totw-slot" data-slot="att">
+                <div class="totw-position">ATT</div>
+                <div class="totw-player">Empty</div>
+            </div>
+        </div>
+
+        <div class="totw-row">
+
+            <div class="totw-slot" data-slot="cm1">
+                <div class="totw-position">CM</div>
+                <div class="totw-player">Empty</div>
+            </div>
+
+            <div class="totw-slot" data-slot="cm2">
+                <div class="totw-position">CM</div>
+                <div class="totw-player">Empty</div>
+            </div>
+
+        </div>
+
+        <div class="totw-row">
+            <div class="totw-slot" data-slot="cb">
+                <div class="totw-position">CB</div>
+                <div class="totw-player">Empty</div>
+            </div>
+        </div>
+
+        <div class="totw-row">
+            <div class="totw-slot" data-slot="gk">
+                <div class="totw-position">GK</div>
+                <div class="totw-player">Empty</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="totwAdmin" style="display:none;">
+
+        <h2>⚙️ Edit Team of the Week</h2>
+
+        <p>Select players from your squad.</p>
+
+        <div id="totwEditor"></div>
+
+        <button class="admin-btn" onclick="saveTOTW()">
+            💾 Save Lineup
+        </button>
+
+    </div>
+
+</section>
 <!-- STATS PAGE -->
 
 <section id="stats" class="page">
@@ -951,16 +1064,16 @@ Goals Conceded
                 </tr>
             </thead>
             <tbody>
-<!-- PLAYER 5 -->
+<!-- Malz -->
 <tr>
     <td>
         <div class="stats-player">
-            <img src="player5.webp" alt="Player 5">
-            <span>Player 5 #0</span>
+            <img src="Malz.webp" alt="Malz">
+            <span>Malz #2</span>
         </div>
     </td>
 
-    <td>Position</td>
+    <td>Goalkeeper</td>
     <td>-</td>
     <td>-</td>
     <td>-</td>
@@ -968,16 +1081,16 @@ Goals Conceded
     <td>-</td>
 </tr>
 
-<!-- PLAYER 6 -->
+<!-- Cunha -->
 <tr>
     <td>
         <div class="stats-player">
-            <img src="player6.webp" alt="Player 6">
-            <span>Player 6 #0</span>
+            <img src="Cunha.webp" alt="Cunha">
+            <span>Cunha #3</span>
         </div>
     </td>
 
-    <td>Position</td>
+    <td>Goalkeeper</td>
     <td>-</td>
     <td>-</td>
     <td>-</td>
@@ -985,16 +1098,33 @@ Goals Conceded
     <td>-</td>
 </tr>
 
-<!-- PLAYER 7 -->
+<!-- Affliction -->
 <tr>
     <td>
         <div class="stats-player">
-            <img src="player7.webp" alt="Player 7">
-            <span>Player 7 #0</span>
+            <img src="Affliction.webp" alt="Affliction">
+            <span>Affliction #9</span>
         </div>
     </td>
 
-    <td>Position</td>
+    <td>Attacker</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+</tr>
+
+<!-- AJJ -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="Ajj.webp" alt="Ajj">
+            <span>Ajj #20</span>
+        </div>
+    </td>
+
+    <td>Attacker</td>
     <td>-</td>
     <td>-</td>
     <td>-</td>
@@ -1269,14 +1399,16 @@ function showPage(pageId, clickedButton = null) {
         clickedButton.classList.add("active");
     } else {
 
-        const pageIndex = [
+
+ const pageIndex = [
     "home",
     "news",
     "matches",
     "replays",
     "players",
     "stats",
-    "playerstats",
+    "totw",
+    "playerstats"
 ].indexOf(pageId);
 
         if (pageIndex !== -1) {
@@ -1931,7 +2063,10 @@ function renderTOTW() {
 
 window.saveTOTW = async function() {
 
-    if (!adminEnabled || !auth.currentUser) {
+    if (
+    !auth.currentUser ||
+    !ADMIN_UIDS.includes(auth.currentUser.uid)
+) {
 
         alert("Only administrators can edit the lineup.");
 
@@ -1984,19 +2119,6 @@ onSnapshot(totwRef, snapshot => {
 });
 
 
-/* SHOW EDITOR ONLY TO ADMINS */
-
-onAuthStateChanged(auth, user => {
-
-    const adminPanel = document.getElementById("totwAdmin");
-
-    if (!adminPanel) return;
-
-    adminPanel.style.display =
-        user && adminEnabled ? "block" : "none";
-
-});
-
 /* ADMIN SETTINGS */
 
 let adminEnabled = false;
@@ -2008,12 +2130,24 @@ let lastKeyTime = 0;
 /* ELEMENTS THAT ADMINS CAN EDIT */
 
 const editableSelector = [
+
+    // NEWS
+    "#news .news-date",
+    "#news .card h3",
+    "#news .card p",
+
+    // MATCHES
     "#matches .match-teams",
     "#matches .match-score",
     "#matches .match-card p",
     "#matches .match-status",
+
+    // PLAYER STATS
     "#playerstats tbody td:nth-child(n+2):not(:last-child)",
+
+    // CLUB STATS
     "#stats .stat-number"
+
 ].join(", ");
 
 
@@ -2174,20 +2308,6 @@ document.getElementById("totwAdmin").style.display = "none";
 
 /* MONITOR LOGIN STATUS */
 
-onAuthStateChanged(auth, user => {
-
-    if (user) {
-
-        enableAdmin();
-
-    } else {
-
-        disableAdmin();
-
-    }
-
-});
-
 
 /* SAVE CHANGES TO FIREBASE */
 onAuthStateChanged(auth, user => {
@@ -2203,7 +2323,42 @@ onAuthStateChanged(auth, user => {
     }
 
 });
+/* SAVE CHANGES TO FIREBASE */
 
+window.saveChanges = async function() {
+
+    if (
+        !auth.currentUser ||
+        !ADMIN_UIDS.includes(auth.currentUser.uid)
+    ) {
+        alert("Only administrators can save changes.");
+        return;
+    }
+
+    const elements = getEditableElements();
+
+    const savedData = elements.map(element => {
+        return element.textContent.trim();
+    });
+
+    try {
+
+        await setDoc(websiteRef, {
+            values: savedData,
+            updatedAt: new Date().toISOString()
+        });
+
+        alert("✅ Changes saved successfully!");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Could not save changes to Firebase.");
+
+    }
+
+};
 /* LOAD WEBSITE DATA FOR EVERYONE */
 
 onSnapshot(
