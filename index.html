@@ -458,8 +458,12 @@ Players
 Stats
 </button>
 
+<button onclick="showPage('totw', this)">
+Team of the Week
+</button>
+
 <button onclick="showPage('playerstats', this)">
-Player Stats
+Personal Stats
 </button>
 
 </nav>
@@ -733,7 +737,6 @@ VS
 
 
 
-
         <!-- Lxn -->
 
         <div class="card player-card">
@@ -810,10 +813,41 @@ VS
 
             <p>Midfielder</p>
 
+        </div>
 
+
+
+        <!-- Ajj -->
+
+        <div class="card player-card">
+
+            <img
+                src="Ajj.webp"
+                alt="Ajj"
+                class="player-image"
+            >
+
+            <div class="player-number">#20</div>
+
+            <h3>Ajj</h3>
+
+            <p>Attacker</p>
+        </div>
+
+        </div>
 
 </section>
 
+const pageIndex = [
+    "home",
+    "news",
+    "matches",
+    "replays",
+    "players",
+    "totw",
+    "stats",
+    "playerstats"
+].indexOf(pageId);
 
 <!-- STATS PAGE -->
 
@@ -916,6 +950,7 @@ Goals Conceded
                     <th>G/A</th>
                 </tr>
             </thead>
+            <tbody>
 <!-- PLAYER 5 -->
 <tr>
     <td>
@@ -1069,7 +1104,7 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
 </tr>
-            <tbody>
+            
 
                 <!-- NATLIA -->
 
@@ -1242,8 +1277,6 @@ function showPage(pageId, clickedButton = null) {
     "players",
     "stats",
     "playerstats",
-    "Match Replays"
-    
 ].indexOf(pageId);
 
         if (pageIndex !== -1) {
@@ -1464,7 +1497,112 @@ document.getElementById("year").textContent =
 .admin-editable:focus {
     outline: 2px solid #67e8f9;
 }
+/* TEAM OF THE WEEK */
 
+.totw-field {
+    background:
+        linear-gradient(
+            rgba(7, 55, 35, 0.85),
+            rgba(4, 35, 25, 0.95)
+        );
+
+    border: 3px solid #a855f7;
+    border-radius: 20px;
+
+    padding: 35px 15px;
+    max-width: 800px;
+    margin: 35px auto;
+
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
+}
+
+.totw-row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.totw-slot {
+    width: 180px;
+    min-height: 135px;
+
+    background: rgba(15, 10, 40, 0.85);
+
+    border: 2px solid #8b3dff;
+    border-radius: 15px;
+
+    text-align: center;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.totw-position {
+    color: #67e8f9;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.totw-player {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#totwAdmin {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #17112e;
+    border: 1px solid #8b3dff;
+    border-radius: 15px;
+}
+
+.totw-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.totw-editor-row label {
+    width: 50px;
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.totw-editor-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #100b24;
+    color: white;
+    border: 1px solid #8b3dff;
+}
+
+@media (max-width: 600px) {
+
+    .totw-slot {
+        width: 135px;
+        min-height: 115px;
+        padding: 12px;
+    }
+
+    .totw-row {
+        gap: 12px;
+    }
+
+    .totw-player {
+        font-size: 15px;
+    }
+
+}
 </style>
 
 
@@ -1589,8 +1727,6 @@ document.querySelectorAll("#playerstats tbody tr").forEach(row => {
 updateGoalContributions();
 
 </script>
-</body>
-</html>
 <!-- FIREBASE ADMIN SYSTEM -->
 
 <script type="module">
@@ -1639,7 +1775,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
-
+const ADMIN_UIDS = [
+    "9Wl47Vso7ZW6NKPHjJISpVyfdI33"
+];
 const db = getFirestore(app);
 
 
@@ -1650,7 +1788,214 @@ const websiteRef = doc(
     "website",
     "realVortexData"
 );
+/* TEAM OF THE WEEK SYSTEM */
 
+const totwRef = doc(
+    db,
+    "website",
+    "teamOfTheWeek"
+);
+
+const totwPositions = [
+    ["att", "ATT"],
+    ["cm1", "CM"],
+    ["cm2", "CM"],
+    ["cb", "CB"],
+    ["gk", "GK"]
+];
+
+let totwData = {
+    att: "",
+    cm1: "",
+    cm2: "",
+    cb: "",
+    gk: ""
+};
+
+
+/* GET PLAYERS FROM PLAYERS SECTION */
+
+function getSquadPlayers() {
+
+    const cards = document.querySelectorAll(
+        "#players .player-card"
+    );
+
+    return Array.from(cards).map(card => {
+
+        const name = card.querySelector("h3")?.textContent.trim();
+
+        const number = card.querySelector(".player-number")?.textContent.trim();
+
+        const image = card.querySelector("img")?.getAttribute("src");
+
+        return {
+            name,
+            number,
+            image
+        };
+
+    }).filter(player => player.name);
+
+}
+
+
+/* BUILD ADMIN EDITOR */
+
+function buildTOTWEditor() {
+
+    const editor = document.getElementById("totwEditor");
+
+    const players = getSquadPlayers();
+
+    editor.innerHTML = "";
+
+    totwPositions.forEach(([slot, position]) => {
+
+        const row = document.createElement("div");
+
+        row.className = "totw-editor-row";
+
+        const label = document.createElement("label");
+
+        label.textContent = position;
+
+        const select = document.createElement("select");
+
+        select.dataset.slot = slot;
+
+        const emptyOption = document.createElement("option");
+
+        emptyOption.value = "";
+
+        emptyOption.textContent = "Empty / Remove Player";
+
+        select.appendChild(emptyOption);
+
+        players.forEach(player => {
+
+            const option = document.createElement("option");
+
+            option.value = player.name;
+
+            option.textContent =
+                `${player.name} ${player.number || ""}`;
+
+            select.appendChild(option);
+
+        });
+
+        select.value = totwData[slot] || "";
+
+        row.appendChild(label);
+
+        row.appendChild(select);
+
+        editor.appendChild(row);
+
+    });
+
+}
+
+
+/* DISPLAY TEAM OF THE WEEK */
+
+function renderTOTW() {
+
+    const players = getSquadPlayers();
+
+    totwPositions.forEach(([slot]) => {
+
+        const element = document.querySelector(
+            `.totw-slot[data-slot="${slot}"] .totw-player`
+        );
+
+        if (!element) return;
+
+        const playerName = totwData[slot];
+
+        const player = players.find(p => p.name === playerName);
+
+        element.textContent = player
+            ? `${player.name} ${player.number || ""}`
+            : "Empty";
+
+    });
+
+    buildTOTWEditor();
+
+}
+
+
+/* SAVE TEAM OF THE WEEK */
+
+window.saveTOTW = async function() {
+
+    if (!adminEnabled || !auth.currentUser) {
+
+        alert("Only administrators can edit the lineup.");
+
+        return;
+
+    }
+
+    const newData = {};
+
+    document.querySelectorAll(
+        "#totwEditor select"
+    ).forEach(select => {
+
+        newData[select.dataset.slot] = select.value;
+
+    });
+
+    try {
+
+        await setDoc(totwRef, newData);
+
+        alert("✅ Team of the Week saved!");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Could not save the lineup.");
+
+    }
+
+};
+
+
+/* LOAD LINEUP FOR ALL VISITORS */
+
+onSnapshot(totwRef, snapshot => {
+
+    if (snapshot.exists()) {
+
+        totwData = {
+            ...totwData,
+            ...snapshot.data()
+        };
+
+    }
+
+    renderTOTW();
+
+});
+
+
+/* SHOW EDITOR ONLY TO ADMINS */
+
+onAuthStateChanged(auth, user => {
+
+    const adminPanel = document.getElementById("totwAdmin");
+
+    if (!adminPanel) return;
+
+    adminPanel.style.display =
+        user && adminEnabled ? "block" : "none";
+
+});
 
 /* ADMIN SETTINGS */
 
@@ -1790,7 +2135,7 @@ window.checkPassword = async function() {
 /* ENABLE EDITING */
 
 function enableAdmin() {
-
+document.getElementById("totwAdmin").style.display = "block";
     adminEnabled = true;
 
     document.getElementById("adminToolbar").style.display =
@@ -1810,7 +2155,7 @@ function enableAdmin() {
 /* DISABLE EDITING */
 
 function disableAdmin() {
-
+document.getElementById("totwAdmin").style.display = "none";
     adminEnabled = false;
 
     document.getElementById("adminToolbar").style.display =
@@ -1845,49 +2190,19 @@ onAuthStateChanged(auth, user => {
 
 
 /* SAVE CHANGES TO FIREBASE */
+onAuthStateChanged(auth, user => {
 
-window.saveChanges = async function() {
+    if (user && ADMIN_UIDS.includes(user.uid)) {
 
-    if (!auth.currentUser) {
+        enableAdmin();
 
-        alert("Please log in first.");
+    } else {
 
-        return;
-
-    }
-
-    const elements = getEditableElements();
-
-    const savedData = elements.map(element => {
-
-        return element.textContent.trim();
-
-    });
-
-    try {
-
-        await setDoc(
-            websiteRef,
-            {
-                values: savedData,
-                updatedAt: new Date().toISOString()
-            }
-        );
-
-        alert("✅ Changes saved to Firebase!");
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert(
-            "Could not save changes. Check your admin permissions."
-        );
+        disableAdmin();
 
     }
 
-};
-
+});
 
 /* LOAD WEBSITE DATA FOR EVERYONE */
 
@@ -1965,3 +2280,5 @@ window.logoutAdmin = async function() {
 };
 
 </script>
+</body>
+</html>
