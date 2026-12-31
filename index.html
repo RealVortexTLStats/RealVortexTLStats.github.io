@@ -405,6 +405,70 @@ footer {
     color: #c9c1da;
     font-size: 17px;
 }
+/* REAL VORTEX OVERALL RATINGS */
+
+.ovr-header {
+    color: #ffd700 !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.ovr-cell {
+    text-align: center;
+}
+
+.ovr-rating {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 65px;
+    height: 65px;
+    padding: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #4c1d95,
+        #7c3aed,
+        #a855f7
+    );
+
+    border: 2px solid #ffd700;
+    border-radius: 14px;
+
+    color: #ffd700;
+
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+
+    text-shadow: 2px 2px 0 #251047;
+
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.5),
+        inset 0 0 10px rgba(255, 215, 0, 0.1);
+
+    transition: 0.3s;
+}
+
+.ovr-rating:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .ovr-rating {
+        min-width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
 </style>
 
 </head>
@@ -1066,6 +1130,7 @@ Goals Conceded
                     <th>Assists</th>
                     <th>Saves</th>
                     <th>G/A</th>
+                    <th class="ovr-header">⭐ OVR</th>
                 </tr>
             </thead>
             <tbody>
@@ -1084,6 +1149,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- Cunha -->
@@ -1101,6 +1170,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- Affliction -->
@@ -1118,6 +1191,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- AJJ -->
@@ -1135,6 +1212,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- Trollers -->
@@ -1152,6 +1233,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- Lxn -->
@@ -1169,6 +1254,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 
@@ -1187,6 +1276,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- zeR -->
@@ -1204,6 +1297,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
 
 <!-- Timer -->
@@ -1221,6 +1318,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>\
+
 </tr>
 
 <!-- Rev -->
@@ -1238,6 +1339,10 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
+
 </tr>
             
 
@@ -1257,6 +1362,9 @@ Goals Conceded
                     <td>-</td>
                     <td>-</td>
                     <td>-</td>
+                    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
                 </tr>
 
                 <!-- SPIXER -->
@@ -1275,6 +1383,9 @@ Goals Conceded
                     <td>-</td>
                     <td>-</td>
                     <td>-</td>
+                    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
                 </tr>
 
                 <!-- TRAIN -->
@@ -1293,6 +1404,9 @@ Goals Conceded
                     <td>-</td>
                     <td>-</td>
                     <td>-</td>
+                    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
                 </tr>
 
                 <!-- NEYMAR -->
@@ -1311,6 +1425,9 @@ Goals Conceded
                     <td>-</td>
                     <td>-</td>
                     <td>-</td>
+                    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
                 </tr>
 
             </tbody>
@@ -1891,7 +2008,43 @@ updateGoalContributions();
 
 </script>
 <!-- FIREBASE ADMIN SYSTEM -->
+<script>
+function fixAllOVRRatings() {
 
+    document.querySelectorAll(
+        "#playerstats tbody tr"
+    ).forEach(row => {
+
+        const cells = row.querySelectorAll("td");
+
+        if (cells.length < 8) return;
+
+        const cell = cells[7];
+
+        cell.classList.add("ovr-cell");
+
+        if (!cell.querySelector(".ovr-rating")) {
+
+            const value = cell.textContent.trim() || "-";
+
+            cell.replaceChildren();
+
+            const span = document.createElement("span");
+
+            span.className = "ovr-rating";
+
+            span.textContent = value;
+
+            cell.appendChild(span);
+
+        }
+
+    });
+
+}
+
+fixAllOVRRatings();
+</script>
 <script type="module">
 
 import { initializeApp } from
@@ -2217,10 +2370,13 @@ const editableSelector = [
     "#matches .match-status",
 
     // PLAYER STATS
-    "#playerstats tbody td:nth-child(n+2):not(:last-child)",
+    "#playerstats tbody td:nth-child(n+2):nth-child(-n+6)",
 
     // CLUB STATS
-    "#stats .stat-number"
+    "#stats .stat-number",
+
+    // OVR RATINGS
+    "#playerstats tbody .ovr-rating"
 
 ].join(", ");
 
@@ -2455,13 +2611,15 @@ onSnapshot(
 
         elements.forEach((element, index) => {
 
-            if (data.values[index] !== undefined) {
+    if (data.values[index] !== undefined) {
 
-                element.textContent = data.values[index];
+        element.textContent = data.values[index];
 
-            }
+    }
 
-        });
+});
+
+fixAllOVRRatings();
 
         // Recalculate G/A after loading statistics
         if (
