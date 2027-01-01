@@ -2425,6 +2425,13 @@ const editableSelector = [
 /* GET EDITABLE ELEMENTS */
 
 function getEditableElements() {
+
+    return Array.from(
+        document.querySelectorAll(editableSelector)
+    );
+
+}
+
 /* GIVE EACH EDITABLE FIELD A STABLE ID */
 
 function getFieldMap() {
@@ -2503,11 +2510,6 @@ function getFieldMap() {
     });
 
     return fields;
-}
-    return Array.from(
-        document.querySelectorAll(editableSelector)
-    );
-
 }
 
 
