@@ -899,19 +899,19 @@ VS
         </div>
 
 
-        <!-- Affliction -->
+        <!-- Kreatork -->
 
         <div class="card player-card">
 
             <img
-                src="Affliction.webp"
-                alt="Affliction"
+                src="Kreatork.webp"
+                alt="Kreatork"
                 class="player-image"
             >
 
             <div class="player-number">#9</div>
 
-            <h3>Affliction</h3>
+            <h3>Kreatork</h3>
 
             <p>Attacker</p>
 
@@ -955,6 +955,26 @@ VS
 
         </div>
         
+
+        <!-- 9verse -->
+
+        <div class="card player-card">
+
+            <img
+                src="9verse.webp"
+                alt="9verse"
+                class="player-image"
+            >
+
+            <div class="player-number">#19</div>
+
+            <h3>9verse</h3>
+
+            <p>Midfielder</p>
+
+        </div>
+        
+
 
 
 
@@ -1176,12 +1196,12 @@ Goals Conceded
 
 </tr>
 
-<!-- Affliction -->
+<!-- Kreatork -->
 <tr>
     <td>
         <div class="stats-player">
-            <img src="Affliction.webp" alt="Affliction">
-            <span>Affliction #9</span>
+            <img src="Kreatork.webp" alt="Kreaktork">
+            <span>Kreatork #9</span>
         </div>
     </td>
 
@@ -1320,7 +1340,28 @@ Goals Conceded
     <td>-</td>
     <td class="ovr-cell">
     <span class="ovr-rating">-</span>
-</td>\
+</td>
+
+</tr>
+
+<!-- 9verse -->
+<tr>
+    <td>
+        <div class="stats-player">
+            <img src="9verse.webp" alt="9verse">
+            <span>9verse #19</span>
+        </div>
+    </td>
+
+    <td>Midfielder</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td class="ovr-cell">
+    <span class="ovr-rating">-</span>
+</td>
 
 </tr>
 
@@ -1339,7 +1380,7 @@ Goals Conceded
     <td>-</td>
     <td>-</td>
     <td>-</td>
-    <td class="ovr-cell">
+   <td class="ovr-cell">
     <span class="ovr-rating">-</span>
 </td>
 
@@ -2384,7 +2425,85 @@ const editableSelector = [
 /* GET EDITABLE ELEMENTS */
 
 function getEditableElements() {
+/* GIVE EACH EDITABLE FIELD A STABLE ID */
 
+function getFieldMap() {
+
+    const fields = {};
+
+    // News
+    document.querySelectorAll("#news .card").forEach((card, i) => {
+        ["news-date", "h3", "p"].forEach(type => {
+            const element = card.querySelector(
+                type === "news-date" ? ".news-date" : type
+            );
+
+            if (element) {
+                fields[`news_${i}_${type}`] = element;
+            }
+        });
+    });
+
+    // Matches
+    document.querySelectorAll("#matches .match-card").forEach((card, i) => {
+        const selectors = [
+            ".match-status",
+            ".match-teams",
+            ".match-score",
+            "p"
+        ];
+
+        selectors.forEach((selector, j) => {
+            const element = card.querySelector(selector);
+
+            if (element) {
+                fields[`match_${i}_${j}`] = element;
+            }
+        });
+    });
+
+    // Player statistics
+    document.querySelectorAll("#playerstats tbody tr").forEach(row => {
+
+        const name = row.querySelector(".stats-player span")
+            ?.textContent.trim().split("#")[0].trim().toLowerCase();
+
+        if (!name) return;
+
+        const cells = row.querySelectorAll("td");
+
+        const stats = [
+            "position",
+            "matches",
+            "goals",
+            "assists",
+            "saves"
+        ];
+
+        stats.forEach((stat, index) => {
+            if (cells[index + 1]) {
+                fields[`player_${name}_${stat}`] = cells[index + 1];
+            }
+        });
+
+        const ovr = row.querySelector(".ovr-rating");
+
+        if (ovr) {
+            fields[`player_${name}_ovr`] = ovr;
+        }
+    });
+
+    // Club statistics
+    document.querySelectorAll("#stats .stat-card").forEach((card, i) => {
+        const element = card.querySelector(".stat-number");
+
+        if (element) {
+            fields[`club_${i}`] = element;
+        }
+    });
+
+    return fields;
+}
     return Array.from(
         document.querySelectorAll(editableSelector)
     );
@@ -2565,82 +2684,61 @@ window.saveChanges = async function() {
         return;
     }
 
-    const elements = getEditableElements();
+    const fields = getFieldMap();
+    const savedData = {};
 
-    const savedData = elements.map(element => {
-        return element.textContent.trim();
+    Object.entries(fields).forEach(([key, element]) => {
+        savedData[key] = element.textContent.trim();
     });
 
     try {
 
-        await setDoc(websiteRef, {
-            values: savedData,
-            updatedAt: new Date().toISOString()
-        });
+        await setDoc(
+            websiteRef,
+            {
+                fields: savedData,
+                updatedAt: new Date().toISOString()
+            }
+        );
 
-        alert("✅ Changes saved successfully!");
+        alert("✅ Changes saved to Firebase!");
 
     } catch (error) {
 
         console.error(error);
-
-        alert("Could not save changes to Firebase.");
+        alert("Could not save changes.");
 
     }
-
 };
 /* LOAD WEBSITE DATA FOR EVERYONE */
 
 onSnapshot(
-
     websiteRef,
-
     snapshot => {
 
-        if (!snapshot.exists()) {
-            return;
-        }
+        if (!snapshot.exists()) return;
 
         const data = snapshot.data();
 
-        if (!Array.isArray(data.values)) {
-            return;
-        }
+        if (!data.fields) return;
 
-        const elements = getEditableElements();
+        const fields = getFieldMap();
 
-        elements.forEach((element, index) => {
+        Object.entries(data.fields).forEach(([key, value]) => {
 
-    if (data.values[index] !== undefined) {
+            if (fields[key]) {
+                fields[key].textContent = value;
+            }
 
-        element.textContent = data.values[index];
+        });
 
-    }
-
-});
-
-fixAllOVRRatings();
-
-        // Recalculate G/A after loading statistics
-        if (
-            typeof updateGoalContributions === "function"
-        ) {
-
-            updateGoalContributions();
-
-        }
+        fixAllOVRRatings();
+        updateGoalContributions();
 
     },
-
     error => {
-
-        console.error(
-            "Firebase loading error:",
-            error
-        );
-
+        console.error("Firebase loading error:", error);
     }
-
 );
 
 
